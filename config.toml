@@ -1,0 +1,34 @@
+# ICA new-chat url
+[ICA_URL]
+base_url = "https://japan.ica.ibm.com/ica/curatorai/apps/ui/new-chat/"
+
+# Path of your google chrome browser
+[chrome]
+chrome_path = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+debug_port = 9222
+ 
+# Audio Settings (mic input)
+[audio]
+input_device_index = 1
+sample_rate = 16000
+channels = 1
+silence_duration = 3
+ 
+# Text-to-speech settings (gTTS -- no local server needed).
+[tts]
+enabled = true
+lang = "ja"  # Japanese. Set enabled = false to skip speaking RIE's reply entirely.
+ 
+# Message formatting sent to RIE.
+# "/k " triggers Conversation Practice mode (confirmed working per your ICA test).
+[message]
+prefix = "/k "
+ 
+# How long to wait for / detect RIE's reply.
+# Selectors are no longer configured here -- browser_engine.py now uses broad,
+# forgiving CSS patterns (matches common chat-UI structures) instead of exact
+# ICA-specific selectors, so no DevTools inspection should be needed.
+[reply]
+reply_timeout = 60             # max seconds to wait for a reply before giving up
+stream_settle_seconds = 1.5    # how long reply text must stop changing to be considered "done"
+poll_interval = 0.1            # how often (seconds) to check for a new reply bubble
